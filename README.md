@@ -1,0 +1,26 @@
+# MODETRIX website
+
+Next.js 15 (static export), React 19, React Three Fiber (3D), Motion (animation), Lenis (smooth scroll).
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # static site in ./out, deploy anywhere (Vercel, Netlify, S3, nginx)
+npm start        # serve ./out locally
+```
+
+## Where things are
+
+- `app/page.tsx` the section order; `app/globals.css` all styles and brand tokens: porcelain `#F5F1EA`, emerald `#12463A` (primary and dark sections), rose clay `#C4704F` (accent); Bodoni Moda + Instrument Sans. Light sections use `:root`, dark bands add the `.dark` class.
+- `components/Roadmap.tsx` the platform section (#platform): six products, Studio available now, the rest "Coming soon".
+- `components/HeroScene.tsx` 3D ring of model photos; a rose-clay stitch sews each Studio result on, card by card.
+- `components/HowItWorks.tsx` pinned scroll sequence: upload, generate (gold stitch wipe), sell.
+- `components/FabricScene.tsx` shader that ripples the gown photo like silk under the pointer.
+- `components/StitchScene.tsx` the logo's gold cross-stitched X in 3D, in the closing wordmark.
+- `public/media/` web copies of the real outputs from `../studio/outputs` and the promo film (`modetrix-studio-film.mp4`, 10.7 MB, from `MODETRIX_Studio_UK_female_Courtney.mp4`).
+- `static/` the earlier plain-HTML version, kept for reference.
+
+## Before launch
+
+- "Book a demo" opens `mailto:hello@modetrix.example`: replace with the real address or a booking link (`components/ui.tsx`, `DEMO`; and `components/Faq.tsx`).
+- Set `metadataBase` in `app/layout.tsx` once the domain (e.g. modetrix.ai) is secured.
