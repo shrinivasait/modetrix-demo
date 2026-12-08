@@ -11,7 +11,7 @@ npm start        # serve ./out locally
 
 ## Where things are
 
-- `app/page.tsx` the section order; `app/globals.css` all styles and brand tokens: porcelain `#F5F1EA`, emerald `#12463A` (primary and dark sections), rose clay `#C4704F` (accent); Bodoni Moda + Instrument Sans. Light sections use `:root`, dark bands add the `.dark` class.
+- `app/page.tsx` the section order; `app/globals.css` all styles and brand tokens: porcelain `#F5F1EA`, midnight navy `#1C2B4A` (primary and dark sections), rose clay `#C4704F` (accent); Bodoni Moda + Instrument Sans. Light sections use `:root`, dark bands add the `.dark` class.
 - `components/Roadmap.tsx` the platform section (#platform): six products, Studio available now, the rest "Coming soon".
 - `components/HeroScene.tsx` 3D ring of model photos; a rose-clay stitch sews each Studio result on, card by card.
 - `components/HowItWorks.tsx` pinned scroll sequence: upload, generate (gold stitch wipe), sell.
