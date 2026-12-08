@@ -653,3 +653,39 @@ html.hero-dark .nav:not(.is-scrolled) {
   --ink: #f3eee6; --ink-rgb: 243, 238, 230; --brand: #f3eee6; --on-brand: #141e34; --brand-hover: #ffffff; --line: rgba(243, 238, 230, 0.22);
   color: var(--ink);
 }
+
+/* ------------------------------------------------ v3: the folding screen in 3D */
+.ed:has(.sc__stage) { display: flex; flex-direction: column; height: 100svh; min-height: 760px; background: #f3eee6; }
+.sc__inner { min-height: 0; grid-template-rows: auto; padding-bottom: 0; }
+.sc__stage { position: relative; flex: 1 1 auto; min-height: 360px; margin-top: 8px; }
+.sc__stage canvas { display: block; }
+.sc__open { display: grid; gap: 4px; color: #fff; transform: translateY(-100%); white-space: nowrap; transition: opacity 0.2s; }
+.sc__open small { font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.9; }
+.sc__title { font-family: var(--font-display), Georgia, serif; font-size: clamp(36px, 3.8vw, 60px); line-height: 1; letter-spacing: -0.02em; text-shadow: 0 2px 24px rgba(20, 27, 43, 0.35); }
+.sc__line { font-size: 15px; opacity: 0.92; }
+.sc__ui {
+  transform: translateX(-100%); width: 250px; padding: 12px; border-radius: 16px; color: var(--ink);
+  background: rgba(255, 253, 249, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 24px 50px -28px rgba(20, 30, 55, 0.6); transition: opacity 0.2s;
+}
+.sc__ui > div { height: 48px; }
+.sc__fold { color: #fff; font-family: var(--font-display), Georgia, serif; font-size: 19px; writing-mode: vertical-rl; rotate: 180deg; display: flex; align-items: center; gap: 10px; translate: -50% -100%; white-space: nowrap; text-shadow: 0 1px 12px rgba(20, 27, 43, 0.4); }
+.sc__fold small { font-family: var(--font-text); font-size: 10.5px; letter-spacing: 0.2em; opacity: 0.85; }
+.sc__index { list-style: none; margin: 0; padding: 14px 0 26px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; border-top: 1px solid var(--line); }
+.sc__index button { position: relative; width: 100%; display: flex; align-items: baseline; gap: 10px; padding: 10px 0 12px; font-family: var(--font-display), Georgia, serif; font-size: 20px; color: rgba(var(--ink-rgb), 0.45); text-align: left; transition: color 0.4s; }
+.sc__index button:hover, .sc__index button.is-on { color: var(--ink); }
+.sc__index small { font-family: var(--font-text); font-size: 11px; letter-spacing: 0.16em; color: var(--gold-2); }
+.sc__dot { width: 7px; height: 7px; border-radius: 50%; background: #2fb36b; align-self: center; animation: pulse 1.6s ease-in-out infinite; }
+.sc__tick { position: absolute; left: 0; right: 0; top: -15px; height: 2px; background: var(--gold); transform-origin: left; animation: tick linear forwards; }
+.sc__index button.is-on::before { content: ""; position: absolute; left: 0; right: 0; top: -15px; height: 2px; background: rgba(var(--acc-rgb), 0.25); }
+@media (max-width: 760px) {
+  .ed:has(.sc__stage) { height: auto; min-height: 100svh; }
+  .sc__stage { flex: none; height: 62svh; }
+  .sc__fold, .sc__ui { display: none; }
+  .sc__open { white-space: normal; width: 52vw; }
+  .sc__line { font-size: 13px; }
+  .sc__ui { width: 190px; padding: 9px; }
+  .sc__index { grid-template-columns: repeat(3, 1fr); gap: 4px 12px; }
+  .sc__index button { font-size: 17px; padding: 8px 0; }
+  .sc__tick, .sc__index button.is-on::before { top: -1px; }
+}

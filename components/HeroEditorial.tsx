@@ -1,10 +1,11 @@
 'use client';
+import dynamic from 'next/dynamic';
 import { motion } from 'motion/react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Arrow, DEMO } from './ui';
 
+const ScreenScene = dynamic(() => import('./ScreenScene'), { ssr: false });
 const ease = [0.22, 1, 0.36, 1] as const;
-const sew = [0.65, 0, 0.35, 1] as const;
 const STEP = 4800;
 
 type Panel = { n: string; line: string; img: string; pos: string; live?: boolean; before?: string; ui: ReactNode };
@@ -71,7 +72,7 @@ export default function HeroEditorial() {
 
   return (
     <section className="ed" id="top" aria-labelledby="hero-h">
-      <div className="wrap ed__inner">
+      <div className="wrap ed__inner sc__inner">
         <div className="ed__head">
           <div>
             <motion.p className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.15 }}>Intelligence for fashion</motion.p>
@@ -91,52 +92,31 @@ export default function HeroEditorial() {
           </motion.div>
         </div>
 
-        <div className="ed__strip" onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
-          {PANELS.map((p, i) => {
-            const open = i === on;
-            return (
-              <motion.button
-                key={p.n}
-                type="button"
-                className={`ed__panel${open ? ' is-open' : ''}`}
-                aria-pressed={open}
-                aria-label={`MODETRIX ${p.n}: ${p.line}${p.live ? ' Available now.' : ' Coming soon.'}`}
-                onMouseEnter={() => { setOn(i); setHold(true); }}
-                onClick={() => setOn(i)}
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.2, ease, delay: 0.5 + i * 0.08 }}
-              >
-                <span className="ed__media" aria-hidden="true">
-                  {p.before && <img src={`/media/${p.before}.webp`} alt="" style={{ objectPosition: p.pos }} />}
-                  <motion.img
-                    key={open ? 'on' : 'off'}
-                    src={`/media/${p.img}.webp`}
-                    alt=""
-                    style={{ objectPosition: p.pos }}
-                    initial={p.before && open && !still ? { clipPath: 'inset(0 0 100% 0)' } : false}
-                    animate={{ clipPath: 'inset(0 0 0% 0)' }}
-                    transition={{ duration: 1.8, ease: sew, delay: 0.5 }}
-                  />
-                  {p.before && open && !still && (
-                    <motion.i className="ed__seam" initial={{ top: '0%', opacity: 0 }} animate={{ top: '104%', opacity: [0, 1, 1, 0] }} transition={{ top: { duration: 1.8, ease: sew, delay: 0.5 }, opacity: { duration: 1.8, times: [0, 0.06, 0.9, 1], delay: 0.5 } }} />
-                  )}
-                </span>
-                <span className="ed__shade" aria-hidden="true" />
-                <span className="ed__fold" aria-hidden="true"><small>0{i + 1}</small>{p.n}</span>
-                <span className="ed__open" aria-hidden="true">
-                  <span className="ed__ui">{p.ui}</span>
-                  <span className="ed__name">
-                    <small>0{i + 1} · {p.live ? <b className="ed__live">Live</b> : 'Coming soon'}</small>
-                    <span className="ed__title">{p.n}</span>
-                    <span className="ed__line">{p.line}</span>
-                  </span>
-                </span>
-                {open && !still && !hold && <i key={on} className="ed__tick" style={{ animationDuration: `${STEP}ms` }} aria-hidden="true" />}
-              </motion.button>
-            );
-          })}
-        </div>
+      </div>
+
+      <motion.div
+        className="sc__stage"
+        role="img"
+        aria-label="A folding dressing screen of six MODETRIX products: Design, Insights, Studio, Fit, Size and Style. The active product opens to face you."
+        onPointerLeave={() => setHold(false)}
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.6, ease, delay: 0.4 }}
+      >
+        <ScreenScene panels={PANELS} active={on} still={still} onHover={(i) => { setOn(i); setHold(true); }} />
+      </motion.div>
+
+      <div className="wrap">
+        <ol className="sc__index">
+          {PANELS.map((p, i) => (
+            <li key={p.n}>
+              <button type="button" className={i === on ? 'is-on' : ''} aria-pressed={i === on} onClick={() => setOn(i)} onFocus={() => { setOn(i); setHold(true); }} onBlur={() => setHold(false)}>
+                <small>0{i + 1}</small>{p.n}{p.live && <i className="sc__dot" aria-label="Live" />}
+                {i === on && !still && !hold && <span key={on} className="sc__tick" style={{ animationDuration: `${STEP}ms` }} aria-hidden="true" />}
+              </button>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
