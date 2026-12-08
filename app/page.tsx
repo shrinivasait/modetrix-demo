@@ -1,6 +1,6 @@
 import SitePage from '../components/SitePage';
-import Hero from '../components/Hero';
+import HeroCover from '../components/HeroCover';
 
 export default function Page() {
-  return <SitePage hero={<Hero />} />;
+  return <SitePage hero={<HeroCover />} />;
 }

@@ -24,7 +24,8 @@ npm start        # serve ./out locally
 
 The same site with a different hero on each route, to compare:
 
-- `/` platform hub: six product cards around the live Studio arch (`components/Hero.tsx`)
+- `/` (default) the cover hero, same as `/v5/` (`components/HeroCover.tsx`)
+- `/v0/` platform hub: six product cards around the live Studio arch (`components/Hero.tsx`), the earlier default
 - `/v1/` lookbook wall: columns of on-model photos behind a centred headline and product pills (`components/HeroLookbook.tsx`)
 - `/v2/` cinematic: dark navy hero, drifting rows of photos, the six products as stops on a glowing thread (`components/HeroCinema.tsx`)
 - `/v3/` 3D folding screen: six photo leaves, one per product, standing on a polished floor with their reflections; the active leaf unfolds with its name and a small live interface, the camera follows the pointer, and Studio sews its look on (`components/HeroEditorial.tsx`, `components/ScreenScene.tsx`)
