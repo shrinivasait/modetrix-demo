@@ -1,0 +1,103 @@
+'use client';
+import dynamic from 'next/dynamic';
+import { motion } from 'motion/react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Arrow, DEMO } from './ui';
+
+const ScreenScene = dynamic(() => import('./ScreenScene'), { ssr: false });
+const ease = [0.22, 1, 0.36, 1] as const;
+const STEP = 4800;
+
+type Panel = { n: string; line: string; img: string; pos: string; live?: boolean; before?: string; ui?: ReactNode };
+
+const PANELS: Panel[] = [
+  { n: 'Design', line: 'From first sketch to a ready pattern.', img: 'panel-design', pos: '50% 50%' },
+  { n: 'Insights', line: 'Know what will sell before you make it.', img: 'panel-insights', pos: '50% 50%' },
+  {
+    n: 'Studio', line: 'On-model photos from one product photo.', img: 'result-racing', before: 'model-racing', pos: '50% 18%', live: true,
+    ui: (
+      <div className="node__studio">
+        <img className="is-flat" src="/media/product-racing.webp" alt="" />
+        <span className="node__arrow" aria-hidden="true" />
+        <img src="/media/result-racing.webp" alt="" />
+        <img src="/media/result-cutout.webp" alt="" />
+        <img src="/media/result-blazer.webp" alt="" />
+      </div>
+    ),
+  },
+  { n: 'Fit', line: 'Shoppers try it on before they buy.', img: 'panel-fit', pos: '50% 50%' },
+  { n: 'Size', line: 'The right size first time, fewer returns.', img: 'panel-size', pos: '50% 50%' },
+  { n: 'Style', line: 'Complete looks that lift every basket.', img: 'panel-style', pos: '50% 50%' },
+];
+
+export default function HeroEditorial() {
+  const [on, setOn] = useState(2);
+  const [hold, setHold] = useState(false);
+  const [still, setStill] = useState(false);
+
+  useEffect(() => { setStill(matchMedia('(prefers-reduced-motion: reduce)').matches); }, []);
+  useEffect(() => {
+    if (still || hold) return;
+    const t = setTimeout(() => setOn((n) => (n + 1) % PANELS.length), STEP);
+    return () => clearTimeout(t);
+  }, [on, hold, still]);
+
+  const line = (text: string, n: number, italic = false) => (
+    <span className="split__w" style={{ display: 'block' }}>
+      <motion.span className="split__i" initial={{ y: '110%' }} animate={{ y: '0%' }} transition={{ duration: 1.3, ease, delay: 0.25 + n * 0.12 }}>
+        {italic ? <em>{text}</em> : text}
+      </motion.span>
+    </span>
+  );
+
+  return (
+    <section className="ed" id="top" aria-labelledby="hero-h">
+      <div className="wrap ed__inner sc__inner">
+        <div className="ed__head">
+          <div>
+            <motion.p className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.15 }}>Intelligence for fashion</motion.p>
+            <h1 id="hero-h" className="ed__h1" aria-label="MODETRIX: the AI platform for fashion retail.">
+              <span aria-hidden="true">
+                {line('The AI platform for', 0)}
+                {line('fashion retail.', 1, true)}
+              </span>
+            </h1>
+          </div>
+          <motion.div className="ed__side" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease, delay: 0.7 }}>
+            <p>Six AI products for every step of a garment&rsquo;s life, from the first sketch to the shopper&rsquo;s doorstep. Studio is live today.</p>
+            <div className="hero__cta">
+              <a className="btn btn--gold btn--lg" href={DEMO}>Book a demo<Arrow /></a>
+              <a className="btn btn--ghost btn--lg" href="#platform">See the products</a>
+            </div>
+          </motion.div>
+        </div>
+
+      </div>
+
+      <motion.div
+        className="sc__stage"
+        role="img"
+        aria-label="A folding dressing screen of six MODETRIX products: Design, Insights, Studio, Fit, Size and Style. The active product opens to face you."
+        onPointerLeave={() => setHold(false)}
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.6, ease, delay: 0.4 }}
+      >
+        <ScreenScene panels={PANELS} active={on} still={still} onHover={(i) => { setOn(i); setHold(true); }} />
+      </motion.div>
+
+      <div className="wrap">
+        <ol className="sc__index">
+          {PANELS.map((p, i) => (
+            <li key={p.n}>
+              <button type="button" className={i === on ? 'is-on' : ''} aria-pressed={i === on} onClick={() => setOn(i)} onFocus={() => { setOn(i); setHold(true); }} onBlur={() => setHold(false)}>
+                <small>0{i + 1}</small>{p.n}{p.live && <i className="sc__dot" aria-label="Live" />}
+                {i === on && !still && !hold && <span key={on} className="sc__tick" style={{ animationDuration: `${STEP}ms` }} aria-hidden="true" />}
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}

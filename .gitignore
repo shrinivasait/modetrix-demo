@@ -1,0 +1,22 @@
+# dependencies and builds
+node_modules
+.next
+out
+*.tsbuildinfo
+
+# local design tooling and screenshots
+.agents
+.claude
+.impeccable
+.taste-skill
+skills-lock.json
+/shots
+
+# archived plain-HTML version and duplicate media (live site uses public/)
+/static
+/media
+
+# env and OS files
+.env*
+.DS_Store
+Thumbs.db
