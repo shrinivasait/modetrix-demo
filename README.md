@@ -28,6 +28,7 @@ The same site with a different hero on each route, to compare:
 - `/v1/` lookbook wall: columns of on-model photos behind a centred headline and product pills (`components/HeroLookbook.tsx`)
 - `/v2/` cinematic: dark navy hero, drifting rows of photos, the six products as stops on a glowing thread (`components/HeroCinema.tsx`)
 - `/v3/` 3D folding screen: six photo leaves, one per product, standing on a polished floor with their reflections; the active leaf unfolds with its name and a small live interface, the camera follows the pointer, and Studio sews its look on (`components/HeroEditorial.tsx`, `components/ScreenScene.tsx`)
+- `/v4/` platform: dark hero with the live MODETRIX workspace; one garment moves through Design, Insights, Studio, Fit, Size and Style in the collection table while a preview shows each stage (`components/HeroPlatform.tsx`; `?stage=1`-`6` opens one stage paused)
 
 Every route uses `components/SitePage.tsx` for the rest of the page.
 
