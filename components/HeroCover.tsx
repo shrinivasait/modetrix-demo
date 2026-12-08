@@ -21,6 +21,17 @@ const STAGES: Stage[] = [
   },
   {
     word: 'Forecast', product: 'Insights', line: 'Know what will sell before you make it.', fig: 'forecast',
+    card: (
+      <div className="cv__card">
+        <small>Demand, next season</small>
+        <ul className="cv__fc">
+          {([['Coral', '#e2603f', 88, '▲ High'], ['Ivory', '#e9e2d4', 52, 'Steady'], ['Navy', '#2b3f6e', 22, '▼ Low']] as const).map(([n, c, w, t], k) => (
+            <li key={n}><i style={{ background: c }} />{n}<span><em style={{ width: `${w}%`, animationDelay: `${0.5 + k * 0.12}s` }} /></span><b className={k === 0 ? 'is-up' : ''}>{t}</b></li>
+          ))}
+        </ul>
+        <b>Make more coral</b>
+      </div>
+    ),
   },
   {
     word: 'Photograph', product: 'Studio', line: 'On-model photos from one product photo.', fig: 'studio', live: true,
@@ -50,6 +61,7 @@ const STAGES: Stage[] = [
         <small>Best size</small>
         <strong>S</strong>
         <div className="cv__sz">{['XS', 'S', 'M', 'L'].map((z) => <i key={z} className={z === 'S' ? 'is-on' : ''}>{z}</i>)}</div>
+        <div className="cv__mm"><span>Bust <b>84</b></span><span>Waist <b>66</b></span><span>Hip <b>92</b></span></div>
       </div>
     ),
   },
@@ -58,7 +70,7 @@ const STAGES: Stage[] = [
     card: (
       <div className="cv__card">
         <small>Complete the edit</small>
-        <div className="cv__flow cv__flow--3">{['result-rose', 'result-cutout', 'result-blazer'].map((r, k) => <img key={r} src={`/media/${r}.webp`} alt="" style={{ animationDelay: `${0.25 + k * 0.12}s` }} />)}</div>
+        <div className="cv__flow cv__flow--3">{['result-rose', 'result-cutout', 'result-puff'].map((r, k) => <img key={r} src={`/media/${r}.webp`} alt="" style={{ animationDelay: `${0.25 + k * 0.12}s` }} />)}</div>
         <b>3 looks to pair</b>
       </div>
     ),
@@ -118,35 +130,24 @@ export default function HeroCover() {
 
       {st.fig === 'forecast' && (
         <div className="cv__ways" aria-hidden="true">
-          <figure className="cv__way cv__way--l"><img src="/media/fig-gown-navy.webp" alt="" /><figcaption>Navy<b className="is-down">Low</b></figcaption></figure>
-          <figure className="cv__way cv__way--r"><img src="/media/fig-gown-ivory.webp" alt="" /><figcaption>Ivory<b>Steady</b></figcaption></figure>
+          <figure className="cv__way cv__way--l"><img src="/media/fig-gown-navy.webp" alt="" /></figure>
+          <figure className="cv__way cv__way--r"><img src="/media/fig-gown-ivory.webp" alt="" /></figure>
         </div>
       )}
       <motion.div className="cv__fig" key="fig" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.6, ease, delay: 0.2 }} aria-hidden="true">
+        <div className="cv__back" />
         <img key={s === 0 ? `draw${s}` : 'sk'} className={`cv__sketch ${s === 0 ? 'is-draw' : ''}`} src="/media/fig-sketch.webp" alt="" />
         <img className="cv__before" src="/media/fig-before.webp" alt="" />
         <div key={`g${s}`} className={`cv__gown ${st.fig === 'tryon' ? 'is-wipe is-late' : st.fig === 'studio' ? 'is-wipe' : ''}`}>
           <img src="/media/fig-gown.webp" alt="" />
           {st.fig === 'studio' || st.fig === 'tryon' ? <span className="cv__seam" /> : null}
         </div>
-        {st.fig === 'forecast' && <div className="cv__tag">Coral<b>&#9650; High</b></div>}
         {st.word === 'Size' && (
           <svg className="cv__measure" viewBox="0 0 100 154" preserveAspectRatio="none">
-            <line x1="29" y1="36" x2="69" y2="36" /><line x1="37" y1="51" x2="61" y2="51" /><line x1="21" y1="71" x2="75" y2="71" />
+            <line x1="33" y1="46" x2="64" y2="46" /><line x1="37" y1="63" x2="60" y2="63" /><line x1="28" y1="78" x2="72" y2="78" />
           </svg>
         )}
-        {st.word === 'Size' && (
-          <div className="cv__mlabels">
-            <span style={{ top: '23.4%', animationDelay: '.3s' }}>Bust 84</span><span style={{ top: '33.1%', animationDelay: '.45s' }}>Waist 66</span><span style={{ top: '46.1%', animationDelay: '.6s' }}>Hip 92</span>
-          </div>
-        )}
       </motion.div>
-
-      <div className="cv__word cv__word--line" aria-hidden="true">
-        <AnimatePresence mode="popLayout" initial={false}>
-          <Word key={st.word} text={st.word} />
-        </AnimatePresence>
-      </div>
 
       <div className="cv__side">
         <AnimatePresence mode="wait">{st.card && <motion.div key={s} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.6, ease, delay: 0.35 }}>{st.card}</motion.div>}</AnimatePresence>
@@ -165,7 +166,7 @@ export default function HeroCover() {
         <motion.div className="cv__meta" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.9 }}>
           <div className="cv__now" aria-live="polite">
             <span className="cv__num">0{s + 1}<small>/06</small></span>
-            <span><b>{st.product}</b>{st.live ? <em className="cv__live">Live</em> : <em>Coming soon</em>}<br />{st.line}</span>
+            <span>{st.live ? <em className="cv__live">Live</em> : <em>Coming soon</em>}<b>{st.product}</b><br />{st.line}<small className={`cv__mmline ${st.word === 'Size' ? 'is-on' : ''}`} aria-hidden={st.word !== 'Size'}><span>Bust 84</span> &middot; <span>Waist 66</span> &middot; <span>Hip 92</span></small></span>
           </div>
           <div className="cv__steps">
             {STAGES.map((x, i) => (
