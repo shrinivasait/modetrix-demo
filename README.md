@@ -27,7 +27,7 @@ The same site with a different hero on each route, to compare:
 - `/` platform hub: six product cards around the live Studio arch (`components/Hero.tsx`)
 - `/v1/` lookbook wall: columns of on-model photos behind a centred headline and product pills (`components/HeroLookbook.tsx`)
 - `/v2/` cinematic: dark navy hero, drifting rows of photos, the six products as stops on a glowing thread (`components/HeroCinema.tsx`)
-- `/v3/` 3D garment journey: one garment travels through the six products and is photographed at Studio (`components/HeroJourney.tsx`, `components/JourneyScene.tsx`)
+- `/v3/` editorial: large headline over six tall photo panels, one per product; the active panel opens with its photo, name and a small live interface, and Studio sews its look on (`components/HeroEditorial.tsx`)
 
 Every route uses `components/SitePage.tsx` for the rest of the page.
 
