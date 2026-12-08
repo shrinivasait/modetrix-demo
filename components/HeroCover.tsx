@@ -6,7 +6,7 @@ import { Arrow, DEMO } from './ui';
 const ease = [0.22, 1, 0.36, 1] as const;
 const STEP = 4600;
 
-type Stage = { word: string; product: string; line: string; live?: boolean; fig: 'sketch' | 'gown' | 'tryon'; card: ReactNode };
+type Stage = { word: string; product: string; line: string; live?: boolean; fig: 'sketch' | 'forecast' | 'studio' | 'gown' | 'tryon'; card?: ReactNode };
 
 const STAGES: Stage[] = [
   {
@@ -20,17 +20,10 @@ const STAGES: Stage[] = [
     ),
   },
   {
-    word: 'Forecast', product: 'Insights', line: 'Know what will sell before you make it.', fig: 'sketch',
-    card: (
-      <div className="cv__card">
-        <small>Demand</small>
-        <div className="cv__bars">{[26, 34, 30, 48, 58, 80, 100].map((h, k) => <i key={k} style={{ height: `${h}%`, animationDelay: `${0.3 + k * 0.07}s` }} />)}</div>
-        <div className="cv__row"><b>Rising</b><div className="cv__sw"><i style={{ background: '#e8562f' }} className="is-on" /><i style={{ background: '#1c2b4a' }} /><i style={{ background: '#e9d9c4' }} /></div></div>
-      </div>
-    ),
+    word: 'Forecast', product: 'Insights', line: 'Know what will sell before you make it.', fig: 'forecast',
   },
   {
-    word: 'Photograph', product: 'Studio', line: 'On-model photos from one product photo.', fig: 'gown', live: true,
+    word: 'Photograph', product: 'Studio', line: 'On-model photos from one product photo.', fig: 'studio', live: true,
     card: (
       <div className="cv__card">
         <small>One product photo in</small>
@@ -123,13 +116,20 @@ export default function HeroCover() {
         </AnimatePresence>
       </div>
 
+      {st.fig === 'forecast' && (
+        <div className="cv__ways" aria-hidden="true">
+          <figure className="cv__way cv__way--l"><img src="/media/fig-gown-navy.webp" alt="" /><figcaption>Navy<b className="is-down">Low</b></figcaption></figure>
+          <figure className="cv__way cv__way--r"><img src="/media/fig-gown-ivory.webp" alt="" /><figcaption>Ivory<b>Steady</b></figcaption></figure>
+        </div>
+      )}
       <motion.div className="cv__fig" key="fig" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.6, ease, delay: 0.2 }} aria-hidden="true">
         <img key={s === 0 ? `draw${s}` : 'sk'} className={`cv__sketch ${s === 0 ? 'is-draw' : ''}`} src="/media/fig-sketch.webp" alt="" />
         <img className="cv__before" src="/media/fig-before.webp" alt="" />
-        <div key={`g${s}`} className={`cv__gown ${st.fig === 'tryon' ? 'is-wipe is-late' : s === 2 ? 'is-wipe' : ''}`}>
+        <div key={`g${s}`} className={`cv__gown ${st.fig === 'tryon' ? 'is-wipe is-late' : st.fig === 'studio' ? 'is-wipe' : ''}`}>
           <img src="/media/fig-gown.webp" alt="" />
-          {(st.fig === 'gown' && s === 2) || st.fig === 'tryon' ? <span className="cv__seam" /> : null}
+          {st.fig === 'studio' || st.fig === 'tryon' ? <span className="cv__seam" /> : null}
         </div>
+        {st.fig === 'forecast' && <div className="cv__tag">Coral<b>&#9650; High</b></div>}
         {st.word === 'Size' && (
           <svg className="cv__measure" viewBox="0 0 100 154" preserveAspectRatio="none">
             <line x1="29" y1="36" x2="69" y2="36" /><line x1="37" y1="51" x2="61" y2="51" /><line x1="21" y1="71" x2="75" y2="71" />
@@ -149,7 +149,7 @@ export default function HeroCover() {
       </div>
 
       <div className="cv__side">
-        <AnimatePresence mode="wait"><motion.div key={s} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.6, ease, delay: 0.35 }}>{st.card}</motion.div></AnimatePresence>
+        <AnimatePresence mode="wait">{st.card && <motion.div key={s} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.6, ease, delay: 0.35 }}>{st.card}</motion.div>}</AnimatePresence>
       </div>
 
       <div className="wrap cv__foot">

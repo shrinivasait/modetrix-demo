@@ -15,7 +15,6 @@ export default function Brands() {
     <section className="section" id="who" aria-labelledby="who-h">
       <div className="wrap brands">
         <div>
-          <p className="eyebrow">Who it is for</p>
           <SplitWords id="who-h" as="h2" className="h2" text="Built for the whole fashion trade." italic={['fashion', 'trade.']} />
           <ul className="brands__rows">
             {ROWS.map(([t, d], i) => (

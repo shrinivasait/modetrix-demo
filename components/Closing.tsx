@@ -14,7 +14,6 @@ export default function Closing() {
       <div className="wrap">
         <div className="close__head">
           <div style={{ display: 'grid', gap: 20 }}>
-            <p className="eyebrow">Book a demo</p>
             <SplitWords id="close-h" as="h2" className="h2" text="See what MODETRIX can do for your brand." italic={['your', 'brand.']} />
             <Reveal><p className="lead">Bring a product photo and we will photograph it on a model with Studio, live, then walk you through what comes next on the platform.</p></Reveal>
           </div>

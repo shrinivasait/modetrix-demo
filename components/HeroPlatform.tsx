@@ -124,9 +124,8 @@ export default function HeroPlatform() {
     <section className="pf dark" id="top" aria-labelledby="hero-h">
       <div className="wrap pf__head">
         <div>
-          <motion.p className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.1 }}>Design to doorstep</motion.p>
           <motion.h1 id="hero-h" className="pf__h1" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease, delay: 0.2 }}>
-            The AI platform for <em>fashion retail.</em>
+            The AI platform for <span className="pf__acc">fashion retail.</span>
           </motion.h1>
         </div>
         <motion.div className="pf__side" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease, delay: 0.45 }}>

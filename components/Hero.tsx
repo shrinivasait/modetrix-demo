@@ -117,7 +117,6 @@ export default function Hero() {
     <section className="hero" id="top" aria-labelledby="hero-h">
       <div className="wrap hero__inner">
         <div className="hero__copy">
-          <motion.p className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.2 }}>Design to doorstep</motion.p>
           <h1 id="hero-h" aria-label="MODETRIX: the AI platform for fashion retail.">
             <span aria-hidden="true">
               {line('The AI platform', 0)}

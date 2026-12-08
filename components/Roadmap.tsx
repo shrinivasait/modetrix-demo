@@ -17,7 +17,6 @@ export default function Roadmap() {
       <div className="wrap">
         <div className="section-head section-head--split">
           <div style={{ display: 'grid', gap: 20 }}>
-            <p className="eyebrow">The MODETRIX platform</p>
             <SplitWords id="platform-h" as="h2" className="h2" text="Six products, design to doorstep." italic={['doorstep.']} />
           </div>
           <Reveal><p className="lead">One AI platform across the fashion retail chain. We start with Studio, AI photoshoots that pay off from the first image, and grow into try-on, styling, sizing, planning and design.</p></Reveal>

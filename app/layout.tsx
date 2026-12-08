@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Bodoni_Moda, Instrument_Sans, JetBrains_Mono } from 'next/font/google';
+import { Bodoni_Moda, Jost, JetBrains_Mono } from 'next/font/google';
 import 'lenis/dist/lenis.css';
 import './globals.css';
 import SmoothScroll from '../components/SmoothScroll';
 
 const display = Bodoni_Moda({ subsets: ['latin'], style: ['normal', 'italic'], weight: ['400', '500'], variable: '--font-display', display: 'swap' });
-const text = Instrument_Sans({ subsets: ['latin'], variable: '--font-text', display: 'swap' });
+const text = Jost({ subsets: ['latin'], variable: '--font-text', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400'], variable: '--font-mono', display: 'swap' });
 
 export const metadata: Metadata = {

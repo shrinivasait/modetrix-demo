@@ -42,11 +42,10 @@ export default function HowItWorks() {
       <div className="how__sticky">
         <div className="wrap how__grid">
           <div>
-            <p className="eyebrow">MODETRIX Studio · Available now</p>
-            <h2 id="how-h" className="h2" style={{ marginTop: 20, fontSize: 'clamp(38px, 4.2vw, 62px)' }}>Photoshoots, <em>without the shoot.</em></h2>
+            <h2 id="how-h" className="h2" style={{ fontSize: 'clamp(34px, 3.3vw, 50px)' }}>Studio: photoshoots, without the shoot.</h2>
             <ol className="how__steps">
               {STEPS.map(([t, d], i) => (
-                <li className="how__step" key={t} style={{ position: 'relative', opacity: active === i ? 1 : 0.38, transition: 'opacity .5s' }}>
+                <li className="how__step" key={t} style={{ position: 'relative', opacity: active === i ? 1 : 0.9, transition: 'opacity .5s' }}>
                   <StepBar p={p} i={i} />
                   <span className="how__num">0{i + 1}</span>
                   <span className="how__title">{t}</span>

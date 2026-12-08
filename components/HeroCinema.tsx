@@ -66,7 +66,6 @@ export default function HeroCinema() {
       <div className="cine__grade" />
 
       <div className="wrap cine__inner">
-        <motion.p className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.3 }}>Intelligence for fashion</motion.p>
         <h1 id="hero-h" className="cine__h1" aria-label="MODETRIX: the AI platform for fashion retail.">
           <span aria-hidden="true">
             {line('The AI platform', 0)}

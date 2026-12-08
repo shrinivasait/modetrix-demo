@@ -14,7 +14,6 @@ export default function Film() {
       <div className="wrap">
         <div className="section-head section-head--split">
           <div style={{ display: 'grid', gap: 20 }}>
-            <p className="eyebrow">The film</p>
             <SplitWords id="film-h" as="h2" className="h2" text="Studio in 108 seconds." italic={['seconds.']} />
           </div>
           <p className="lead">From the cost of a shoot to the finished image, in under two minutes.</p>

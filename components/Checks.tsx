@@ -35,7 +35,6 @@ export default function Checks() {
       <div className="wrap">
         <div className="section-head section-head--split">
           <div style={{ display: 'grid', gap: 20 }}>
-            <p className="eyebrow">Quality you can trust</p>
             <SplitWords id="checks-h" as="h2" className="h2" text="Five checks before an image ships." italic={['ships.']} />
           </div>
           <Reveal><p className="lead">A look that fails a check is made again until it passes, or is flagged for a quick look from your team.</p></Reveal>

@@ -15,7 +15,6 @@ export default function Catalogue() {
       <div className="wrap">
         <div className="section-head section-head--split">
           <div style={{ display: 'grid', gap: 20 }}>
-            <p className="eyebrow">One photo, endless looks</p>
             <SplitWords id="catalogue-h" as="h2" className="h2" text="One model photo, a whole catalogue." italic={['catalogue']} />
           </div>
           <Reveal><p className="lead">The same person and the same pose, in a cut-out mini dress, a rose-trim dress and a ruffled ball gown. No new shoot for any of them.</p></Reveal>

@@ -69,7 +69,6 @@ export default function HeroLookbook() {
       <div className="lb__veil" />
 
       <div className="wrap lb__inner">
-        <motion.p className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.2 }}>Intelligence for fashion</motion.p>
         <h1 id="hero-h" className="lb__h1" aria-label="MODETRIX: the AI platform for fashion retail.">
           <span aria-hidden="true">
             {line('The AI platform for', 0)}

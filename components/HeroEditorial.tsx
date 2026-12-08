@@ -55,7 +55,6 @@ export default function HeroEditorial() {
       <div className="wrap ed__inner sc__inner">
         <div className="ed__head">
           <div>
-            <motion.p className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.15 }}>Intelligence for fashion</motion.p>
             <h1 id="hero-h" className="ed__h1" aria-label="MODETRIX: the AI platform for fashion retail.">
               <span aria-hidden="true">
                 {line('The AI platform for', 0)}

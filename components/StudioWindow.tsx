@@ -43,7 +43,6 @@ export default function StudioWindow() {
       <div className="wrap">
         <div className="section-head section-head--split">
           <div style={{ display: 'grid', gap: 20 }}>
-            <p className="eyebrow">Inside Studio</p>
             <SplitWords id="studio-h" as="h2" className="h2" text="Every look, generated and checked." italic={['checked']} />
           </div>
           <Reveal><p className="lead">Pick a model photo and a product photo. Studio dresses the model, checks print, face, colour, pose and sleeves, and hands you an image ready for the listing.</p></Reveal>
