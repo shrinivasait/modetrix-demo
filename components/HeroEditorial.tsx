@@ -8,22 +8,11 @@ const ScreenScene = dynamic(() => import('./ScreenScene'), { ssr: false });
 const ease = [0.22, 1, 0.36, 1] as const;
 const STEP = 4800;
 
-type Panel = { n: string; line: string; img: string; pos: string; live?: boolean; before?: string; ui: ReactNode };
+type Panel = { n: string; line: string; img: string; pos: string; live?: boolean; before?: string; ui?: ReactNode };
 
 const PANELS: Panel[] = [
-  {
-    n: 'Design', line: 'From first sketch to a ready pattern.', img: 'product-gown', pos: '50% 35%',
-    ui: (
-      <div className="node__design">
-        <img src="/media/product-gown.webp" alt="" />
-        <svg viewBox="0 0 120 44" aria-hidden="true"><path d="M6 40 12 6h22l6 34Z" /><path d="M48 40 56 4h18l10 36Z" /><path d="M92 40c0-18 4-30 12-34 8 4 12 16 12 34Z" /></svg>
-      </div>
-    ),
-  },
-  {
-    n: 'Insights', line: 'Know what will sell before you make it.', img: 'result-gown', pos: '50% 20%',
-    ui: <div className="node__bars" aria-hidden="true">{[30, 42, 36, 52, 48, 66, 74, 92].map((h, i) => <i key={i} style={{ height: `${h}%`, animationDelay: `${i * 0.12}s` }} />)}</div>,
-  },
+  { n: 'Design', line: 'From first sketch to a ready pattern.', img: 'panel-design', pos: '50% 50%' },
+  { n: 'Insights', line: 'Know what will sell before you make it.', img: 'panel-insights', pos: '50% 50%' },
   {
     n: 'Studio', line: 'On-model photos from one product photo.', img: 'result-racing', before: 'model-racing', pos: '50% 18%', live: true,
     ui: (
@@ -36,18 +25,9 @@ const PANELS: Panel[] = [
       </div>
     ),
   },
-  {
-    n: 'Fit', line: 'Shoppers try it on before they buy.', img: 'result-tee', pos: '50% 18%',
-    ui: <div className="node__fit"><img src="/media/model-knit.webp" alt="" /><span className="node__pill">Try it on</span></div>,
-  },
-  {
-    n: 'Size', line: 'The right size first time, fewer returns.', img: 'result-blazer', pos: '50% 16%',
-    ui: <div className="node__size" aria-hidden="true">{['XS', 'S', 'M', 'L', 'XL'].map((s) => <i key={s} className={s === 'M' ? 'is-on' : ''}>{s}</i>)}</div>,
-  },
-  {
-    n: 'Style', line: 'Complete looks that lift every basket.', img: 'result-rose', pos: '50% 18%',
-    ui: <div className="node__style">{['blazer', 'set', 'tee', 'cutout'].map((t) => <img key={t} src={`/media/thumb-${t}.webp`} alt="" />)}<span className="node__plus" aria-hidden="true">+</span></div>,
-  },
+  { n: 'Fit', line: 'Shoppers try it on before they buy.', img: 'panel-fit', pos: '50% 50%' },
+  { n: 'Size', line: 'The right size first time, fewer returns.', img: 'panel-size', pos: '50% 50%' },
+  { n: 'Style', line: 'Complete looks that lift every basket.', img: 'panel-style', pos: '50% 50%' },
 ];
 
 export default function HeroEditorial() {

@@ -4,7 +4,7 @@ import { Html, useTexture } from '@react-three/drei';
 import { Suspense, useMemo, useRef, type ReactNode } from 'react';
 import * as THREE from 'three';
 
-export type ScreenPanel = { n: string; line: string; img: string; before?: string; live?: boolean; ui: ReactNode };
+export type ScreenPanel = { n: string; line: string; img: string; before?: string; live?: boolean; ui?: ReactNode };
 
 const BG = '#f3eee6';
 const H = 3.3;
@@ -125,7 +125,7 @@ function Leaf({
         </div>
       </Html></group>
       <group ref={tr}><Html zIndexRange={[10, 0]} style={{ pointerEvents: 'none' }}>
-        <div ref={uiRef} className="sc__ui" style={{ opacity: 0 }}>{panel.ui}</div>
+        {panel.ui ? <div ref={uiRef} className="sc__ui" style={{ opacity: 0 }}>{panel.ui}</div> : null}
       </Html></group>
       <group ref={ft}><Html zIndexRange={[10, 0]} style={{ pointerEvents: 'none' }}>
         <div ref={foldRef} className="sc__fold"><small>0{i + 1}</small>{panel.n}</div>
