@@ -13,7 +13,7 @@ npm start        # serve ./out locally
 
 - `app/page.tsx` the section order; `app/globals.css` all styles and brand tokens: porcelain `#F5F1EA`, midnight navy `#1C2B4A` (primary and dark sections), rose clay `#C4704F` (accent); Bodoni Moda + Instrument Sans. Light sections use `:root`, dark bands add the `.dark` class.
 - `components/Roadmap.tsx` the platform section (#platform): six products, Studio available now, the rest "Coming soon".
-- `components/Hero.tsx` the atelier hero: an arched portrait where a rose-clay stitch sews each Studio result onto the model's own photo, with the product photo beside it and a lookbook rail of six looks.
+- `components/Hero.tsx` the platform hero: the six products (Design, Insights, Studio, Fit, Size, Style) as live cards around an arched portrait where Studio sews real looks onto the model, joined by one stitched ring.
 - `components/HowItWorks.tsx` pinned scroll sequence: upload, generate (gold stitch wipe), sell.
 - `components/FabricScene.tsx` shader that ripples the gown photo like silk under the pointer.
 - `components/StitchScene.tsx` the logo's gold cross-stitched X in 3D, in the closing wordmark.
