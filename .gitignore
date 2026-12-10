@@ -20,3 +20,6 @@ skills-lock.json
 .env*
 .DS_Store
 Thumbs.db
+
+# Vercel CLI link
+.vercel
