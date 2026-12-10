@@ -18,8 +18,8 @@ jobs:
     name: Type-check and build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -40,9 +40,9 @@ jobs:
       - name: Skip when Vercel secrets are not set
         if: env.VERCEL_TOKEN == '' || env.VERCEL_ORG_ID == '' || env.VERCEL_PROJECT_ID == ''
         run: echo "::notice::Add VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID repository secrets to enable deploys."
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: env.VERCEL_TOKEN != ''
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: env.VERCEL_TOKEN != ''
         with:
           node-version: 22
