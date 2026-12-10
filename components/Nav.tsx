@@ -8,7 +8,6 @@ const LINKS = [
   ['Studio', '#how'],
   ['Catalogue', '#catalogue'],
   ['Who it is for', '#who'],
-  ['Film', '#film'],
   ['Questions', '#questions'],
 ];
 

@@ -14,10 +14,10 @@ npm start        # serve ./out locally
 - `app/page.tsx` the section order; `app/globals.css` all styles and brand tokens: porcelain `#F5F1EA`, midnight navy `#1C2B4A` (primary and dark sections), rose clay `#C4704F` (accent); Bodoni Moda + Instrument Sans. Light sections use `:root`, dark bands add the `.dark` class.
 - `components/Roadmap.tsx` the platform section (#platform): six products, Studio available now, the rest "Coming soon".
 - `components/Hero.tsx` the platform hero: the six products (Design, Insights, Studio, Fit, Size, Style) as live cards around an arched portrait where Studio sews real looks onto the model, joined by one stitched ring.
-- `components/HowItWorks.tsx` pinned scroll sequence: upload, generate (gold stitch wipe), sell.
+- `components/HowItWorks.tsx` pinned scroll sequence: upload, create (gold stitch wipe), sell.
 - `components/FabricScene.tsx` shader that ripples the gown photo like silk under the pointer.
 - `components/StitchScene.tsx` the logo's gold cross-stitched X in 3D, in the closing wordmark.
-- `public/media/` web copies of the real outputs from `../studio/outputs` and the promo film (`modetrix-studio-film.mp4`, 10.7 MB, from `MODETRIX_Studio_UK_female_Courtney.mp4`).
+- `public/media/` web copies of the real outputs from `../studio/outputs`. The promo film is off the site for now; its web copy is kept in `../studio/presentation/web/`.
 - `static/` the earlier plain-HTML version, kept for reference.
 
 ## Hero versions

@@ -77,7 +77,7 @@ export default function HeroCinema() {
         </motion.p>
         <motion.div className="hero__cta" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease, delay: 1.15 }}>
           <a className="btn btn--gold btn--lg" href={DEMO}>Book a demo<Arrow /></a>
-          <a className="btn btn--ghost btn--lg" href="#film">Watch the film</a>
+          <a className="btn btn--ghost btn--lg" href="#how">See how it works</a>
         </motion.div>
       </div>
 

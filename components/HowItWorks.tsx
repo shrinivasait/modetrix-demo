@@ -4,8 +4,8 @@ import { useRef, useState } from 'react';
 
 const STEPS = [
   ['Upload', 'A product photo, flat-lay or worn, and one photo of your model.'],
-  ['Generate', 'Studio dresses the model in your exact garment, cut, trims and colour.'],
-  ['Sell', 'A checked, marketplace-ready image, straight onto the listing.'],
+  ['Create', 'Studio dresses the model in your exact garment, cut, trims and colour.'],
+  ['Sell', 'A marketplace-ready image, straight onto the listing.'],
 ];
 
 function StepBar({ p, i }: { p: MotionValue<number>; i: number }) {
@@ -72,7 +72,7 @@ export default function HowItWorks() {
               <i>Add to bag</i>
             </motion.div>
             <motion.span className="how__chip" style={{ opacity: chip1, left: '2%', top: '40%' }}><i />Product photo</motion.span>
-            <motion.span className="how__chip" style={{ opacity: chip2, right: '6%', top: '6%' }}><i />Generating the look</motion.span>
+            <motion.span className="how__chip" style={{ opacity: chip2, right: '6%', top: '6%' }}><i />Styling the look</motion.span>
           </div>
         </div>
       </div>

@@ -6,7 +6,6 @@ import HowItWorks from './HowItWorks';
 import StudioWindow from './StudioWindow';
 import Catalogue from './Catalogue';
 import Checks from './Checks';
-import Film from './Film';
 import Brands from './Brands';
 import Faq from './Faq';
 import Closing from './Closing';
@@ -24,7 +23,6 @@ export default function SitePage({ hero }: { hero: ReactNode }) {
         <StudioWindow />
         <Catalogue />
         <Checks />
-        <Film />
         <Brands />
         <Faq />
       </main>

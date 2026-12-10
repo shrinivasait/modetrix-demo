@@ -31,7 +31,7 @@ export default function Closing() {
             <p className="footer__lede">The AI platform for fashion retail, from design to doorstep.</p>
           </div>
           <div><h3>Products</h3><ul><li><a href="#how">Studio</a></li><li><a href="#platform">Fit</a></li><li><a href="#platform">Style</a></li><li><a href="#platform">Size</a></li><li><a href="#platform">Insights</a></li><li><a href="#platform">Design</a></li></ul></div>
-          <div><h3>Studio</h3><ul><li><a href="#how">How it works</a></li><li><a href="#catalogue">Catalogue</a></li><li><a href="#checks">Quality checks</a></li><li><a href="#film">Film</a></li></ul></div>
+          <div><h3>Studio</h3><ul><li><a href="#how">How it works</a></li><li><a href="#catalogue">Catalogue</a></li><li><a href="#detail">Every detail</a></li></ul></div>
           <div><h3>Company</h3><ul><li><a href="#who">Who it is for</a></li><li><a href="#questions">Questions</a></li><li><a href={DEMO}>Book a demo</a></li></ul></div>
           <div className="footer__legal"><span>© 2026 MODETRIX</span><span>AI that dresses retail.</span></div>
         </div>
