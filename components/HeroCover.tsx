@@ -128,6 +128,12 @@ export default function HeroCover() {
         </AnimatePresence>
       </div>
 
+      <div className="cv__word cv__word--line" aria-hidden="true">
+        <AnimatePresence mode="popLayout" initial={false}>
+          <Word key={st.word} text={st.word} />
+        </AnimatePresence>
+      </div>
+
       {st.fig === 'forecast' && (
         <div className="cv__ways" aria-hidden="true">
           <figure className="cv__way cv__way--l"><img src="/media/fig-gown-navy.webp" alt="" /></figure>

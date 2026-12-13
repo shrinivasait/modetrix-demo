@@ -828,7 +828,7 @@ html.hero-dark .nav:not(.is-scrolled) {
 .cv__l { display: inline-block; overflow: hidden; padding: 0.02em 0 0.06em; }
 .cv__l > span { display: inline-block; }
 .cv__word--line { z-index: 4; }
-.cv__word--line .cv__wordin { color: transparent; -webkit-text-stroke: 1px rgba(243,238,230,.2); }
+.cv__word--line .cv__wordin { color: rgba(239,230,216,.16); -webkit-text-stroke: 1px rgba(243,238,230,.28); }
 
 .cv__fig { position: absolute; left: 50%; bottom: 0; z-index: 3; height: min(90svh, calc(100svh - var(--nav) + 10px)); aspect-ratio: 834 / 1283;
   translate: -50% 0; transform: translate3d(calc(var(--px) * 10px), 0, 0); transition: transform .6s var(--ease);
