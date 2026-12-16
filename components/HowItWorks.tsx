@@ -24,10 +24,10 @@ export default function HowItWorks() {
   const prodR = useTransform(p, [0, 0.22], [14, -5]);
   const prodO = useTransform(p, [0, 0.12], [0, 1]);
   // 2. the garment is sewn on, top to bottom, behind a gold stitch
-  const k = useTransform(p, [0.36, 0.62], [0, 100]);
-  const clip = useTransform(k, (v) => `inset(0 0 ${100 - v}% 0)`);
+  const k = useTransform(p, [0.36, 0.62], [14, 100]); // from below the chin, so the stitch never crosses the face
+  const clip = useTransform(k, (v) => `inset(0 0 ${v > 14 ? 100 - v : 100}% 0)`);
   const seamTop = useTransform(k, (v) => `${v}%`);
-  const seamO = useTransform(k, [0, 2, 98, 100], [0, 1, 1, 0]);
+  const seamO = useTransform(k, [14, 15, 98, 100], [0, 1, 1, 0]);
   // 3. it lands in a store listing
   const tileY = useTransform(p, [0.68, 0.86], [80, 0]);
   const tileO = useTransform(p, [0.68, 0.8], [0, 1]);

@@ -17,7 +17,7 @@ export function SplitWords({ id, text, className, delay = 0, as = 'h2', italic =
           <span className="split__w" aria-hidden="true">
             <motion.span
               className="split__i"
-              initial={{ y: '110%' }}
+              initial={{ y: '135%' }}
               animate={inView ? { y: '0%' } : undefined}
               transition={{ duration: 1.1, ease, delay: delay + i * 0.06 }}
             >
@@ -55,9 +55,9 @@ export function Arrow() {
 }
 
 /** The brand's X, drawn as a gold cross-stitch; with draw, each diagonal is sewn in once on load. */
-export function StitchX({ className, draw = false }: { className?: string; draw?: boolean }) {
+export function StitchX({ className, draw = false, weight = 2.6 }: { className?: string; draw?: boolean; weight?: number }) {
   const id = useId().replace(/:/g, '');
-  const dashes = { strokeWidth: 2.6, strokeDasharray: '4.6 2.6', fill: 'none', stroke: 'currentColor' } as const;
+  const dashes = { strokeWidth: weight, strokeDasharray: '4.6 2.6', fill: 'none', stroke: 'currentColor' } as const;
   if (!draw) return (<svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3 21 21M21 3 3 21" {...dashes} /></svg>);
   return (
     <svg className={className} viewBox="0 0 24 24" aria-hidden="true">

@@ -1,56 +1,41 @@
 'use client';
-import { motion } from 'motion/react';
+import { useState } from 'react';
 import { SplitWords, Reveal } from './ui';
 
 const ITEMS = [
-  { n: 'Studio', stage: 'Photograph', d: 'AI on-model photoshoots from a product photo. No model, photographer or studio.', who: 'Brands and sellers', live: true, href: '#how' },
-  { n: 'Fit', stage: 'Try on', d: 'Virtual try-on, so shoppers see a piece on themselves before they buy.', who: 'E-commerce stores' },
-  { n: 'Style', stage: 'Recommend', d: 'An AI stylist that builds complete looks and suggests what goes with what.', who: 'Shoppers and retailers' },
-  { n: 'Size', stage: 'Fit right', d: 'Size and fit prediction that steers each shopper to the right size and cuts returns.', who: 'E-commerce' },
-  { n: 'Insights', stage: 'Plan', d: 'Trend forecasting with demand and inventory analytics, so you make more of what sells.', who: 'Merchandisers and buyers' },
-  { n: 'Design', stage: 'Create', d: 'AI-assisted garment and pattern design, from first idea to a ready pattern.', who: 'Designers and manufacturers' },
+  { n: 'Design', d: 'See a sketch as a finished garment, and draft graded patterns ready for the sample room.', live: true, img: 'design-champagne', at: '50% 60%' },
+  { n: 'Insights', d: 'Trend and demand forecasting, so you make more of what sells.', img: 'result-rose', at: '50% 0' },
+  { n: 'Studio', d: 'On-model photos from a product photo. No model, photographer or studio.', live: true, img: 'result-racing', at: '50% 0' },
+  { n: 'Fit', d: 'Virtual try-on, so shoppers see a piece on themselves before they buy.', img: 'result-gown', at: '50% 0' },
+  { n: 'Size', d: 'Steers each shopper to the right size and cuts returns.', img: 'result-blazer', at: '50% 0' },
+  { n: 'Style', d: 'An AI stylist that builds complete looks and suggests what goes with what.', img: 'result-set', at: '50% 0' },
 ];
 
+/** The six products as an index; the picture follows the row under the pointer or focus. */
 export default function Roadmap() {
+  const [on, setOn] = useState(0);
   return (
     <section className="section" id="platform" aria-labelledby="platform-h" style={{ background: 'var(--bg-2)' }}>
       <div className="wrap">
         <div className="section-head section-head--split">
-          <div style={{ display: 'grid', gap: 20 }}>
-            <SplitWords id="platform-h" as="h2" className="h2" text="Six products, design to doorstep." italic={['doorstep.']} />
-          </div>
-          <Reveal><p className="lead">One AI platform across the fashion retail chain. We start with Studio, AI photoshoots that pay off from the first image, and grow into try-on, styling, sizing, planning and design.</p></Reveal>
+          <SplitWords id="platform-h" as="h2" className="h2" text="Six products, from sketch to doorstep." italic={['doorstep.']} />
+          <Reveal><p className="lead">One AI platform across the fashion retail chain. Design and Studio are open now. Planning, try-on, sizing and styling follow.</p></Reveal>
         </div>
-        <div className="road">
-          {ITEMS.map((it, i) => {
-            const Tag = it.href ? motion.a : motion.div;
-            return (
-              <Tag
-                key={it.n}
-                {...(it.href ? { href: it.href } : {})}
-                className={`road__item${it.live ? ' road__item--live' : ''}`}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-                transition={{ duration: 1, delay: i * 0.08 }}
-                onPointerMove={(e: React.PointerEvent<HTMLElement>) => {
-                  const r = e.currentTarget.getBoundingClientRect();
-                  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
-                  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
-                }}
-              >
-                <div className="road__top">
-                  <span className="road__stage">0{i + 1} · {it.stage}</span>
-                  <span className="road__status">{it.live ? 'Available now' : 'Coming soon'}</span>
-                </div>
-                <div>
-                  <h3 className="road__name"><small>MODETRIX</small>{it.n}</h3>
-                  <p style={{ marginTop: 14 }}>{it.d}</p>
-                  <p className="road__for">For {it.who.toLowerCase()}</p>
-                </div>
-              </Tag>
-            );
-          })}
+        <div className="index">
+          <ul>
+            {ITEMS.map((it, i) => (
+              <li key={it.n}>
+                <a href={`/${it.n.toLowerCase()}/`} className={i === on ? 'is-on' : ''} onPointerEnter={() => setOn(i)} onFocus={() => setOn(i)}>
+                  <h3>{it.n}</h3>
+                  <p>{it.d}</p>
+                  <span className={it.live ? 'is-live' : ''}>{it.live ? 'Available now' : 'Coming soon'}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="index__frame" aria-hidden="true">
+            {ITEMS.map((it, i) => <img key={it.n} src={`/media/${it.img}.webp`} alt="" loading="lazy" className={i === on ? 'is-on' : ''} style={{ objectPosition: it.at }} />)}
+          </div>
         </div>
       </div>
     </section>

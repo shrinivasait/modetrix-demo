@@ -10,12 +10,13 @@ type Stage = { word: string; product: string; line: string; live?: boolean; fig:
 
 const STAGES: Stage[] = [
   {
-    word: 'Design', product: 'Design', line: 'From first sketch to a ready pattern.', fig: 'sketch',
+    word: 'Design', product: 'Design', line: 'From first sketch to finished garment.', fig: 'sketch', live: true,
     card: (
       <div className="cv__card">
-        <small>Pattern</small>
-        <svg className="cv__pattern" viewBox="0 0 120 64" aria-hidden="true"><path d="M4 60 10 4h26l6 56Z" /><path d="M48 60 54 4h20l8 56Z" /><path d="M90 60c0-26 6-46 14-56 8 10 12 30 12 56Z" /></svg>
-        <b>6 pieces, graded</b>
+        <small>One sketch in</small>
+        <div className="cv__flow"><img src="/media/design-blush-sketch.webp" alt="" /><span aria-hidden="true">&rarr;</span>
+          <img src="/media/design-blush.webp" alt="" style={{ animationDelay: '1.6s' }} /></div>
+        <b>A garment you can show</b>
       </div>
     ),
   },
@@ -83,7 +84,7 @@ function Word({ text }: { text: string }) {
     <span className="cv__wordin" style={{ '--n': n } as CSSProperties}>
       {text.split('').map((c, k) => (
         <span className="cv__l" key={k}>
-          <motion.span initial={{ y: '105%' }} animate={{ y: '0%' }} exit={{ y: '-105%' }} transition={{ duration: 0.9, ease, delay: k * 0.035 }}>{c === ' ' ? ' ' : c}</motion.span>
+          <motion.span initial={{ y: '150%' }} animate={{ y: '0%' }} exit={{ y: '-150%' }} transition={{ duration: 0.9, ease, delay: k * 0.035 }}>{c === ' ' ? ' ' : c}</motion.span>
         </span>
       ))}
     </span>
@@ -94,6 +95,7 @@ export default function HeroCover() {
   const [s, setS] = useState(0);
   const [paused, setPaused] = useState(false);
   const [still, setStill] = useState(false);
+  const [off, setOff] = useState(false);
   const root = useRef<HTMLElement>(null);
   const st = STAGES[s];
 
@@ -106,10 +108,15 @@ export default function HeroCover() {
     return () => document.documentElement.classList.remove('hero-dark');
   }, []);
   useEffect(() => {
-    if (paused) return;
+    const io = new IntersectionObserver(([e]) => setOff(!e.isIntersecting), { rootMargin: '80px 0px' });
+    io.observe(root.current!);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (paused || off) return;
     const t = setTimeout(() => setS((n) => (n + 1) % STAGES.length), STEP);
     return () => clearTimeout(t);
-  }, [s, paused]);
+  }, [s, paused, off]);
 
   const move = (e: React.PointerEvent) => {
     if (still || e.pointerType !== 'mouse') return;
@@ -119,17 +126,17 @@ export default function HeroCover() {
   };
 
   return (
-    <section ref={root} className={`cv dark is-${st.fig}`} id="top" aria-labelledby="hero-h" onPointerMove={move}>
+    <section ref={root} className={`cv dark is-${st.fig}${off ? ' is-off' : ''}`} id="top" aria-labelledby="hero-h" onPointerMove={move}>
       <div className="cv__glow" aria-hidden="true" />
 
       <div className="cv__word" aria-hidden="true">
-        <AnimatePresence mode="popLayout" initial={false}>
+        <AnimatePresence initial={false}>
           <Word key={st.word} text={st.word} />
         </AnimatePresence>
       </div>
 
       <div className="cv__word cv__word--line" aria-hidden="true">
-        <AnimatePresence mode="popLayout" initial={false}>
+        <AnimatePresence initial={false}>
           <Word key={st.word} text={st.word} />
         </AnimatePresence>
       </div>
@@ -162,7 +169,7 @@ export default function HeroCover() {
       <div className="wrap cv__foot">
         <motion.div className="cv__copy" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease, delay: 0.6 }}>
           <h1 id="hero-h" className="cv__h1">The AI platform for <em>fashion retail.</em></h1>
-          <p>Six products, one garment&rsquo;s whole life: designed, forecast, photographed, tried on, sized and styled.</p>
+          <p>Six products, one garment&rsquo;s whole life: designed, forecast, photographed, tried on, sized and styled. Design and Studio are open now.</p>
           <div className="hero__cta">
             <a className="btn btn--gold btn--lg" href={DEMO}>Book a demo<Arrow /></a>
             <a className="btn btn--ghost btn--lg" href="#platform">See the products</a>
@@ -172,7 +179,7 @@ export default function HeroCover() {
         <motion.div className="cv__meta" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.9 }}>
           <div className="cv__now" aria-live="polite">
             <span className="cv__num">0{s + 1}<small>/06</small></span>
-            <span>{st.live ? <em className="cv__live">Live</em> : <em>Coming soon</em>}<b>{st.product}</b><br />{st.line}<small className={`cv__mmline ${st.word === 'Size' ? 'is-on' : ''}`} aria-hidden={st.word !== 'Size'}><span>Bust 84</span> &middot; <span>Waist 66</span> &middot; <span>Hip 92</span></small></span>
+            <span>{st.live ? <em className="cv__live">Available now</em> : <em>Coming soon</em>}<b>{st.product}</b><br />{st.line}<small className={`cv__mmline ${st.word === 'Size' ? 'is-on' : ''}`} aria-hidden={st.word !== 'Size'}><span>Bust 84</span> &middot; <span>Waist 66</span> &middot; <span>Hip 92</span></small></span>
           </div>
           <div className="cv__steps">
             {STAGES.map((x, i) => (

@@ -30,7 +30,7 @@ void main() {
 }`;
 
 function Silk({ still }: { still: boolean }) {
-  const tex = useTexture('/media/result-gown.webp');
+  const tex = useTexture('/media/result-blazer.webp');
   const mat = useRef<THREE.ShaderMaterial>(null!);
   const group = useRef<THREE.Group>(null!);
   const { viewport } = useThree();
@@ -40,18 +40,18 @@ function Silk({ still }: { still: boolean }) {
     const img = tex.image as { width: number; height: number };
     const ia = img.width / img.height, pa = 4 / 5;
     const rep = ia > pa ? new THREE.Vector2(pa / ia, 1) : new THREE.Vector2(1, ia / pa);
-    const off = ia > pa ? new THREE.Vector2((1 - rep.x) / 2, 0) : new THREE.Vector2(0, 1 - rep.y - 0.02);
+    const off = ia > pa ? new THREE.Vector2((1 - rep.x) / 2, 0) : new THREE.Vector2(0, 1 - rep.y);
     return { uTex: { value: tex }, uRepeat: { value: rep }, uOffset: { value: off }, uMouse: { value: new THREE.Vector2(0.5, 0.5) }, uAmp: { value: 0 }, uTime: { value: 0 } };
   }, [tex]);
-  const h = Math.min(viewport.height, viewport.width / 0.8) * 0.94;
+  const h = Math.min(viewport.height, viewport.width / 0.8) * 1.08;
   const w = h * 0.8;
   useFrame((state, dt) => {
     const u = mat.current.uniforms;
     if (!still) u.uTime.value += dt;
     u.uAmp.value = THREE.MathUtils.damp(u.uAmp.value, 0, 1.6, dt);
     const g = group.current;
-    g.rotation.y = THREE.MathUtils.damp(g.rotation.y, still ? 0 : state.pointer.x * 0.22, 4, dt);
-    g.rotation.x = THREE.MathUtils.damp(g.rotation.x, still ? 0 : -state.pointer.y * 0.16, 4, dt);
+    g.rotation.y = THREE.MathUtils.damp(g.rotation.y, still ? 0 : state.pointer.x * 0.05, 4, dt);
+    g.rotation.x = THREE.MathUtils.damp(g.rotation.x, still ? 0 : -state.pointer.y * 0.04, 4, dt);
   });
   return (
     <group ref={group}>

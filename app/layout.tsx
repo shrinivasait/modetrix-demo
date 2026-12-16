@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import { Bodoni_Moda, Jost, JetBrains_Mono } from 'next/font/google';
 import 'lenis/dist/lenis.css';
 import './globals.css';
+import './products.css';
+import Motion from '../components/Motion';
 import SmoothScroll from '../components/SmoothScroll';
 
 const display = Bodoni_Moda({ subsets: ['latin'], style: ['normal', 'italic'], weight: ['400', '500'], variable: '--font-display', display: 'swap' });
@@ -10,11 +12,11 @@ const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400'], variable: '--
 
 export const metadata: Metadata = {
   title: 'MODETRIX: the AI platform for fashion retail',
-  description: 'AI across the fashion retail chain, from design to doorstep. Start with MODETRIX Studio: on-model catalogue images from a single product photo.',
+  description: 'AI across the fashion retail chain, from design to doorstep. Design shows a sketch as a finished garment and drafts graded patterns for set styles; Studio makes on-model photos from one product photo.',
   icons: { icon: '/favicon.svg' },
   openGraph: {
     title: 'MODETRIX: Intelligence for fashion.',
-    description: 'Six AI products for fashion retail: Studio, Fit, Style, Size, Insights and Design.',
+    description: 'Six AI products for fashion retail: Design, Insights, Studio, Fit, Size and Style.',
     type: 'website',
     images: ['/media/film-poster.jpg'],
   },
@@ -28,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${text.variable} ${mono.variable}`}>
       <body>
         <SmoothScroll />
-        {children}
+        <Motion>{children}</Motion>
       </body>
     </html>
   );

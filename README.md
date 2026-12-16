@@ -11,28 +11,17 @@ npm start        # serve ./out locally
 
 ## Where things are
 
-- `app/page.tsx` the section order; `app/globals.css` all styles and brand tokens: porcelain `#F5F1EA`, midnight navy `#1C2B4A` (primary and dark sections), rose clay `#C4704F` (accent); Bodoni Moda + Instrument Sans. Light sections use `:root`, dark bands add the `.dark` class.
-- `components/Roadmap.tsx` the platform section (#platform): six products, Studio available now, the rest "Coming soon".
-- `components/Hero.tsx` the platform hero: the six products (Design, Insights, Studio, Fit, Size, Style) as live cards around an arched portrait where Studio sews real looks onto the model, joined by one stitched ring.
-- `components/HowItWorks.tsx` pinned scroll sequence: upload, create (gold stitch wipe), sell.
-- `components/FabricScene.tsx` shader that ripples the gown photo like silk under the pointer.
+- Pages: `/` (the problem, what MODETRIX is, the six products), `/studio/` and `/design/` (live products), and `/insights/`, `/fit/`, `/size/`, `/style/` (coming soon, from `app/[product]/page.tsx`; their copy is in `components/soon.ts`). When a product opens, set `live: true` in `components/products.ts` and `components/Roadmap.tsx`, add its own folder under `app/`, and remove it from `soon.ts`.
+- `components/patternData.ts` real pattern outlines and flats exported from `../Design/samples` (sheath dress, UK 6-24); `components/PatternTable.tsx` is the size selector on `/design/`.
+- `components/SitePage.tsx` the home section order; `app/globals.css` all styles and brand tokens: porcelain `#F4F3F0`, midnight navy `#1C2B4A` (primary and dark sections), rose clay `#C4704F` (accent); Bodoni Moda + Jost. Light sections use `:root`, dark bands add the `.dark` class.
+- `components/Available.tsx` the two live products as large plates (one spread with `only`).
+- `components/Roadmap.tsx` the platform section (#platform): an index of the six products; its picture follows the row.
+- `components/HeroCover.tsx` the hero: the model stands in front of a giant serif word for each product and changes with it. `/?stage=1` to `/?stage=6` opens one stage paused.
+- `components/HowItWorks.tsx` (on `/studio/`) pinned scroll sequence: upload, create (gold stitch wipe), sell.
+- `components/FabricScene.tsx` shader that ripples the blazer photo like silk under the pointer.
 - `components/StitchScene.tsx` the logo's gold cross-stitched X in 3D, in the closing wordmark.
 - `public/media/` web copies of the real outputs from `../studio/outputs`. The promo film is off the site for now; its web copy is kept in `../studio/presentation/web/`.
 - `static/` the earlier plain-HTML version, kept for reference.
-
-## Hero versions
-
-The same site with a different hero on each route, to compare:
-
-- `/` (default) the cover hero, same as `/v5/` (`components/HeroCover.tsx`)
-- `/v0/` platform hub: six product cards around the live Studio arch (`components/Hero.tsx`), the earlier default
-- `/v1/` lookbook wall: columns of on-model photos behind a centred headline and product pills (`components/HeroLookbook.tsx`)
-- `/v2/` cinematic: dark navy hero, drifting rows of photos, the six products as stops on a glowing thread (`components/HeroCinema.tsx`)
-- `/v3/` 3D folding screen: six photo leaves, one per product, standing on a polished floor with their reflections; the active leaf unfolds with its name and a small live interface, the camera follows the pointer, and Studio sews its look on (`components/HeroEditorial.tsx`, `components/ScreenScene.tsx`)
-- `/v4/` platform: dark hero with the live MODETRIX workspace; one garment moves through Design, Insights, Studio, Fit, Size and Style in the collection table while a preview shows each stage (`components/HeroPlatform.tsx`; `?stage=1`-`6` opens one stage paused)
-- `/v5/` cover: a magazine-cover hero; the model stands in front of a giant serif word for each product (Design, Forecast, Photograph, Try on, Size, Style) and changes with it: line sketch, stitched into the photo, tried on over a shopper's own clothes, measured, styled (`components/HeroCover.tsx`; figures cut out with Studio's human parser; `?stage=1`-`6` opens one stage paused)
-
-Every route uses `components/SitePage.tsx` for the rest of the page.
 
 ## Before launch
 

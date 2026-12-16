@@ -10,9 +10,12 @@ export default function SmoothScroll() {
     const raf = (t: number) => { lenis.raf(t); id = requestAnimationFrame(raf); };
     id = requestAnimationFrame(raf);
     const onClick = (e: MouseEvent) => {
-      const a = (e.target as HTMLElement).closest('a[href^="#"]') as HTMLAnchorElement | null;
+      const a = (e.target as HTMLElement).closest('a[href*="#"]') as HTMLAnchorElement | null;
       if (!a) return;
-      const hash = a.getAttribute('href') || '';
+      const href = a.getAttribute('href') || '';
+      const at = href.indexOf('#');
+      if (at > 0 && href.slice(0, at) !== location.pathname) return; // a section on another page
+      const hash = href.slice(at);
       const el = hash.length > 1 ? document.querySelector(hash) : null;
       if (!el && hash !== '#top') return;
       e.preventDefault();
