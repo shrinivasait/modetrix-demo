@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Bodoni_Moda, Jost, JetBrains_Mono } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import 'lenis/dist/lenis.css';
 import './globals.css';
 import './products.css';
@@ -31,6 +33,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <SmoothScroll />
         <Motion>{children}</Motion>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
