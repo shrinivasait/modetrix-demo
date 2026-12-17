@@ -7,21 +7,21 @@ import { Arrow, DEMO, Reveal, SplitWords, StitchX } from './ui';
 
 const StitchScene = dynamic(() => import('./StitchScene'), { ssr: false });
 
-type Props = { title?: string; italic?: string[]; lead?: string };
+type Props = { cta?: boolean; title?: string; italic?: string[]; lead?: string };
 
-export default function Closing({ title = 'See what MODETRIX can do for your brand.', italic = ['your', 'brand.'], lead = 'Bring a sketch or a product photo. We will show you Design and Studio on your own work, then walk you through what comes next.' }: Props) {
+export default function Closing({ cta = true, title = 'See what MODETRIX can do for your brand.', italic = ['your', 'brand.'], lead = 'Bring a sketch or a product photo. We will show you Design and Studio on your own work, then walk you through what comes next.' }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: '0px 0px -15% 0px' });
   return (
-    <footer className="close dark" id="contact" aria-labelledby="close-h">
+    <footer className="close dark" id="contact" aria-labelledby={cta ? 'close-h' : undefined}>
       <div className="wrap">
-        <div className="close__head">
+        {cta && <div className="close__head">
           <div style={{ display: 'grid', gap: 20 }}>
             <SplitWords id="close-h" as="h2" className="h2" text={title} italic={italic} />
             <Reveal><p className="lead">{lead}</p></Reveal>
           </div>
           <Reveal><a className="btn btn--gold btn--lg" href={DEMO}>Book a demo<Arrow /></a></Reveal>
-        </div>
+        </div>}
         <div className="close__word" ref={ref} aria-hidden="true">
           {'MODETRI'.split('').map((c, i) => (
             <motion.span key={i} initial={{ y: '40%', opacity: 0 }} animate={inView ? { y: '0%', opacity: 1 } : undefined} transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: i * 0.05 }}>{c}</motion.span>

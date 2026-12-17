@@ -1,12 +1,12 @@
 # MODETRIX website
 
-Next.js 15 (static export), React 19, React Three Fiber (3D), Motion (animation), Lenis (smooth scroll).
+Next.js 15, React 19, React Three Fiber (3D), Motion (animation), Lenis (smooth scroll).
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # static site in ./out, deploy anywhere (Vercel, Netlify, S3, nginx)
-npm start        # serve ./out locally
+npm run build    # every page is static; /api/demo/ runs on the server
+npm start        # serve the build locally
 ```
 
 ## Where things are
@@ -25,5 +25,6 @@ npm start        # serve ./out locally
 
 ## Before launch
 
-- All contact links ("Book a demo", questions, "tell me when it opens") go to `demo@modetrix.com` (`components/ui.tsx`, `components/Faq.tsx`, `components/ComingSoon.tsx`).
+- "Book a demo" opens the form at `/demo/` (`components/DemoForm.tsx`). `app/api/demo/route.ts` checks it (BotID, then `lib/demo.ts`) and saves it to the `demo_requests` table (`lib/db.ts`), which it creates on first use. Connect a Postgres database to the Vercel project so `DATABASE_URL` is set; without it the form offers the visitor an email instead.
+- Questions and "tell me when it opens" go to `demo@modetrix.com` (`components/Faq.tsx`, `components/ComingSoon.tsx`).
 - Set `metadataBase` in `app/layout.tsx` once the domain (e.g. modetrix.ai) is secured.

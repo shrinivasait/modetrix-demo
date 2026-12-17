@@ -15,7 +15,7 @@ export default function ProductHero({ name, title, accent, lead, more, before, a
           <h1 id="hero-h" className="ph__h1">{title} <em>{accent}</em></h1>
           <p className="lead">{lead}</p>
           <div className="hero__cta">
-            <a className="btn btn--gold btn--lg" href={DEMO}>Book a demo<Arrow /></a>
+            <a className="btn btn--gold btn--lg" href={`${DEMO}?about=${name.toLowerCase()}`}>Book a demo<Arrow /></a>
             <a className="btn btn--ghost btn--lg" href={more[1]}>{more[0]}</a>
           </div>
         </motion.div>
