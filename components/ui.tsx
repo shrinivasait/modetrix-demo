@@ -70,4 +70,4 @@ export function StitchX({ className, draw = false, weight = 2.6 }: { className?:
   );
 }
 
-export const DEMO = 'mailto:hello@modetrix.example?subject=MODETRIX%20demo';
+export const DEMO = 'mailto:demo@modetrix.com?subject=MODETRIX%20demo';

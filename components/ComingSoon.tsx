@@ -8,7 +8,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function ComingSoon({ slug }: { slug: SoonSlug }) {
   const p = SOON[slug];
-  const mail = `mailto:hello@modetrix.example?subject=${encodeURIComponent(`Tell me when MODETRIX ${p.n} opens`)}`;
+  const mail = `mailto:demo@modetrix.com?subject=${encodeURIComponent(`Tell me when MODETRIX ${p.n} opens`)}`;
   return (
     <section className="ph soon" id="top" aria-labelledby="hero-h">
       <div className="wrap ph__grid">

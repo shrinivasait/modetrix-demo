@@ -422,6 +422,7 @@ html.hero-dark .nav:not(.is-scrolled) {
   .cv__copy, .cv__meta { max-width: none; width: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .cv.is-tryon .cv__before, .cv.is-studio .cv__sketch, .cv.is-studio .cv__back { opacity: 0 !important; }
   .cv *, .cv *::before { animation: none !important; } .cv__gown.is-wipe, .cv__sketch.is-draw { clip-path: none; } .cv__seam { display: none; }
 }
 .cv__flow { display: flex; align-items: center; gap: 7px; margin-top: 12px; }

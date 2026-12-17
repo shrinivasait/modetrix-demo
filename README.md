@@ -25,5 +25,5 @@ npm start        # serve ./out locally
 
 ## Before launch
 
-- "Book a demo" opens `mailto:hello@modetrix.example`: replace with the real address or a booking link (`components/ui.tsx`, `DEMO`; and `components/Faq.tsx`).
+- All contact links ("Book a demo", questions, "tell me when it opens") go to `demo@modetrix.com` (`components/ui.tsx`, `components/Faq.tsx`, `components/ComingSoon.tsx`).
 - Set `metadataBase` in `app/layout.tsx` once the domain (e.g. modetrix.ai) is secured.

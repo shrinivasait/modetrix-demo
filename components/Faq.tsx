@@ -11,7 +11,7 @@ export default function Faq({ items = HOME_QA }: { items?: QA }) {
       <div className="wrap faq">
         <div style={{ display: 'grid', gap: 20, alignContent: 'start' }}>
           <SplitWords id="questions-h" as="h2" className="h2" text="Before you book." italic={['book.']} />
-          <Reveal><p className="lead">Anything else? <a className="link-u" style={{ color: 'var(--ink)' }} href="mailto:hello@modetrix.example?subject=Question%20about%20MODETRIX">Email us a question</a></p></Reveal>
+          <Reveal><p className="lead">Anything else? <a className="link-u" style={{ color: 'var(--ink)' }} href="mailto:demo@modetrix.com?subject=Question%20about%20MODETRIX">Email us a question</a></p></Reveal>
         </div>
         <div className="faq__list">
           {items.map(([q, a], i) => {
